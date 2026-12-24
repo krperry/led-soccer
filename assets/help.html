@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Soccer help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Soccer help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Soccer by ear</a></li>
+</ul>
+</nav>
+<p>A soccer game on a small field of lights, in the style of the LED handhelds of the late 1970s. Take the ball past the defenders, send the goalkeeper the wrong way, and shoot. Then keep your own goal. You can play it entirely by ear. Sighted players get a pitch made of lights. Both play the same game by the same rules.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-soccer/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start your attack. The game says whether you attack to the right or to the left.</li>
+<li>Move with the arrow keys, around the defenders.</li>
+<li>Hold the Space bar to shoot. Choose a part of the goal with Up or Down Arrow, and let go on the note with a bell in it, or on the marked light.</li>
+<li>When the computer attacks, you are the goalkeeper. Move with Up and Down Arrow to where the ball will go.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Move. Hold one to keep moving.</td></tr>
+<tr><th scope="row">Space bar</th><td>Start. Hold it to shoot, and let go to kick. Tap it to push the ball ahead.</td></tr>
+<tr><th scope="row">Up and Down Arrow, while you hold Space</th><td>Aim higher or lower</td></tr>
+<tr><th scope="row">X</th><td>Aim at the next part of the goal</td></tr>
+<tr><th scope="row">P</th><td>Take a loose ball beside you</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">T</th><td>Half, time left, and seconds left for this attack</td></tr>
+<tr><th scope="row">G</th><td>The goal, the goalkeeper and your aim, with the sound of the goal</td></tr>
+<tr><th scope="row">D</th><td>Where the defenders are</td></tr>
+<tr><th scope="row">L</th><td>Where you and the ball are</td></tr>
+<tr><th scope="row">K</th><td>Numbers of this game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>The pitch has 11 columns and 7 rows. Row 1 is at the bottom. The goals are past the ends, in rows 3, 4 and 5: the low, middle and high part.</li>
+<li>Two halves of 3 minutes. The clock runs only during attacks. The sides change ends at half time.</li>
+<li>The sides attack in turn, for at most 30 seconds. The last 5 tick. You start in the center circle after a goal and at the start of a half, and else in your own half.</li>
+<li>A goal is worth 1. A shot that is on its way when the time ends still counts.</li></ul>
+<h3 id="shooting">Shooting</h3>
+<ul><li>The meter has 10 lights. Harder shots are faster. Light 8 is the hardest that stays under the bar. With 9 or 10 the ball goes over the goal.</li>
+<li>A weak shot goes only so far: about one and a half squares for each light. Then the ball lies free.</li>
+<li>The ball flies in a straight line to the part you aim at. If a defender stands on the line, the shot is blocked.</li>
+<li>The goalkeeper follows you, but sometimes wanders. After the kick it needs a moment to react, then moves one part at a time. If it gets to the right part first, it saves.</li>
+<li>There is no luck in any kick. The same kick with everyone in the same place always ends the same way.</li></ul>
+<h3 id="defenders">Defenders</h3>
+<ul><li>A defender beside you warns, then takes the ball. Step away in time and it stumbles for a moment.</li>
+<li>Tap the Space bar to push the ball 3 squares, the way you last moved. Without the ball you run faster. Run onto the ball to have it again, or press P beside it.</li>
+<li>A defender who gets to a loose ball takes it.</li>
+<li>A ball that you push over a line is lost. A blocked shot that goes over a line is your kick-in from there.</li>
+<li>Within 2 squares of the goal line, the goalkeeper comes out: four chirps, and half a second later it takes the ball, unless you shoot or get away. From 3 squares away you have time.</li></ul>
+<table><thead><tr><th scope="col">Difficulty</th><th scope="col">A defender steps every</th><th scope="col">Warning before a tackle</th><th scope="col">The goalkeeper reacts in</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>0.8 seconds</td><td>0.65 seconds</td><td>0.45 seconds</td></tr>
+<tr><th scope="row">Standard</th><td>0.6 seconds</td><td>0.5 seconds</td><td>0.36 seconds</td></tr>
+<tr><th scope="row">Challenging</th><td>0.45 seconds</td><td>0.38 seconds</td><td>0.26 seconds</td></tr></tbody></table>
+<h3 id="keeping-goal">Keeping goal</h3>
+<p>You hear when the computer is about to shoot, but not where. The kick tells the part of the goal. Then you have about half a second. Start in the middle: from there, each part is one step away.</p>
+<h3 id="penalties">Penalties</h3>
+<p>A tied game goes to penalties, unless you choose otherwise. Each side has five kicks from 3 squares away, and then one more each until one side is ahead. In a penalty the arrows only aim.</p>
+<h2 id="kinds-of-games">Kinds of games</h2>
+<ul><li><strong>Play the computer:</strong> you are Home, against two defenders. When the computer attacks, you keep goal. Settings can have its attacks played in a moment instead.</li>
+<li><strong>Easy game:</strong> the same, easy.</li>
+<li><strong>Challenge the computer:</strong> three quick defenders and a quick goalkeeper.</li>
+<li><strong>Two players:</strong> two people take turns to attack at the keyboard. The computer's defenders and goalkeeper play for the other side. Both sides' first attacks meet the same defense, and so on, so it is fair.</li>
+<li><strong>Penalty shootout:</strong> only penalties, against the computer.</li>
+<li><strong>Custom game:</strong> choose the difficulty, players, defenders, length, and what happens in a tie.</li>
+<li><strong>Practice:</strong> penalties, an empty pitch, one defender standing still, moving defenders, and keeping goal. There are no clocks. Moving defenders use the difficulty of the custom game.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Soccer</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li>
+<li>The computer's attacks: you keep goal, or quick, where you only hear how it ended</li>
+<li>Sound delay: makes up for wireless headphones when you shoot</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Soccer by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play your steps in rows 1 to 7, then the three places of the goalkeeper.</li>
+<li>Open Penalties. Press Space. Listen to the wobble: that is the goalkeeper. Hold Space, press Up or Down Arrow to aim at another part, and let go on the bell.</li>
+<li>Open Empty pitch. Run to the goal and shoot from 3 squares away. G tells how far it is.</li>
+<li>Open Moving defenders. When you hear three quick chirps, step away.</li>
+<li>Open Keep goal. Wait in the middle, and move when you hear the note after the kick.</li></ol>
+<h3 id="up-down-left-and-right">Up, down, left and right</h3>
+<ul><li><strong>Up and down are notes.</strong> Each of the seven rows has a note, low at the bottom and high at the top. Your steps, the ball, the goalkeeper and your aim all use the same seven notes. Rows 3, 4 and 5 are the goal.</li>
+<li><strong>Left and right are sides.</strong> You hear your own steps from their place on the pitch. You hear everything else from where you stand: a defender in your right ear is to your right.</li>
+<li><strong>Defenders are different.</strong> The note of a buzz tells whether the defender is above or below you, and not its row.</li></ul>
+<p>When you attack to the left, everything is turned round, as in the picture.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">Your step with the ball</th><td>A thump with the note of the row</td><td>Ticks tell how far from the middle of the pitch</td></tr>
+<tr><th scope="row">You stand still</th><td>The same, quieter, every 0.6 seconds</td><td>The same</td></tr>
+<tr><th scope="row">Your step without the ball</th><td>A brush of grass with a short note</td><td>The same</td></tr>
+<tr><th scope="row">Defender 1</th><td>A low growl</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Defender 2</th><td>Two quick thin buzzes</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Defender 3</th><td>Three high clicks</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A defender above you</th><td>Its note is higher</td><td>The same</td></tr>
+<tr><th scope="row">A defender is close</th><td>Its sound comes more often</td><td>The same</td></tr>
+<tr><th scope="row">A defender is about to take the ball</th><td>Three quick rising chirps</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The defender missed</th><td>One falling chirp</td><td>The same</td></tr>
+<tr><th scope="row">The goalkeeper</th><td>A slow wobble with the note of its row. It comes more often as you get nearer, and at once when it moves.</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The goalkeeper comes for the ball</th><td>Four high chirps</td><td>The same</td></tr>
+<tr><th scope="row">Your aim</th><td>Two clear bells with the note of the row</td><td>The same</td></tr>
+<tr><th scope="row">Power</th><td>Rising notes. The hardest safe shot has a bell in it.</td><td>The same</td></tr>
+<tr><th scope="row">A push</th><td>A dull tap</td><td>The same</td></tr>
+<tr><th scope="row">The ball rolls</th><td>A flutter with the note of the row</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The ball lies free</th><td>The flutter repeats</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You have the ball again</th><td>Two rising notes</td><td>The same</td></tr>
+<tr><th scope="row">You reach too far</th><td>A dull rush of air</td><td>The same</td></tr>
+<tr><th scope="row">A shot</th><td>A hard thump, then a bell with the note of the row it flies to</td><td>The same</td></tr>
+<tr><th scope="row">The ball in flight</th><td>A short note for each square</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A blocked shot</th><td>A thud with a hiss</td><td>The same</td></tr>
+<tr><th scope="row">The computer is about to shoot</th><td>A rising slide</td><td>The same</td></tr>
+<tr><th scope="row">A goal</th><td>A roar and four rising notes. For the computer, falling notes.</td><td>The same</td></tr>
+<tr><th scope="row">A save</th><td>A thud and a wobble</td><td>The same</td></tr>
+<tr><th scope="row">Over the goal</th><td>A long slide up and away</td><td>The same</td></tr>
+<tr><th scope="row">You lose the ball</th><td>A low falling pair</td><td>The same</td></tr>
+<tr><th scope="row">The ball goes out</th><td>A short whistle, then the falling pair</td><td>The same</td></tr>
+<tr><th scope="row">The last five seconds of an attack</th><td>One thin tick a second</td><td>The same</td></tr>
+<tr><th scope="row">Half time and full time</th><td>Two and three whistles</td><td>The same</td></tr></tbody></table>
+<p>Two of the repeating sounds never start at the same instant. A defender and the goalkeeper are heard as soon as they move.</p>
+<h3 id="getting-past-a-defender">Getting past a defender</h3>
+<p>If a buzz is on the side of the goal, close, and with the same note as before you moved, the defender is in your way. Go up or down a row or two until its note changes, then go on. Or tap Space to push the ball past it, and run around.</p>
+<p>Do not shoot at a buzz: a shot on the row of a near defender is blocked. Go around first.</p>
+<h3 id="beating-the-goalkeeper">Beating the goalkeeper</h3>
+<ol><li>Stop 3 squares from the goal. Press G if you are not sure.</li>
+<li>Listen to the wobble. Low, middle or high?</li>
+<li>Hold Space and aim at the part farthest from it. The bells of your aim and the wobble use the same notes, so you hear the distance between them.</li>
+<li>Let go on the bell. If the wobble comes to your part while you wait, change your aim.</li></ol>
+<h3 id="keeping-goal">Keeping goal</h3>
+<p>Your own place is the wobble. The attacker's steps have the note of their row, and come more from the middle as it gets near. After the rising slide the kick comes within half a second. Compare the bell of the kick with your own wobble: higher means Up Arrow, lower means Down Arrow. If they are the same, stay.</p>
+<p>You do not hear your own defenders while you keep goal, because you cannot use them. The picture shows them, and D tells where they are.</p>
+<h3 id="if-your-kicks-always-seem-late">If your kicks always seem late</h3>
+<p>Wireless headphones can play sounds a tenth of a second late or more. Open Settings, then Sound delay, and choose a number. Your kick then counts from what you heard.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Name the row.</strong> In Empty pitch, run about, say your row, then press L.</li>
+<li><strong>Two apart.</strong> In Penalties, shoot only when the goalkeeper is low or high, at the other end.</li>
+<li><strong>Through.</strong> With one defender standing still, push the ball past it and get it back.</li>
+<li><strong>Ten saves.</strong> In Keep goal, press K after a while. How many did you save?</li>
+<li><strong>Slip away.</strong> In Moving defenders, stand still until you hear the chirps, then step away in time.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-soccer/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
