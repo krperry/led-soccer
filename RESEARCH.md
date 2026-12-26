@@ -56,9 +56,9 @@ The sounds:
 - The sounds of steps, defenders and the loose ball, the bells when the way is
   clear, and all speech. One setting turns them off.
 
-## The new kinds of game
+## The extended games
 
-The new kinds of game are not from any handheld. These are their own ideas:
+The extended games are not from any handheld. These are their own ideas:
 
 - A pitch of 11 by 7, with two defenders, or up to three
 - A goal with three parts, an aim, a power meter and a ball that flies square

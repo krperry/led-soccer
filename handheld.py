@@ -46,7 +46,7 @@ HELP = [
     "for the ball or the goal, and G for everything. Before you start, Down "
     "Arrow also tells the score, as on the original.",
     "Options changes the speed, the blockers, the goalkeeper and the length. "
-    "Kind of game has the newer games, with aimed shots and penalties. "
+    "Game type has the newer games, with aimed shots and penalties. "
     f"{INDICATORS}, in Settings, turns the added sounds and speech off. Then "
     "only the sounds of the original are left.",
 ]

@@ -8,11 +8,12 @@ everything else.
 | `engine.py` | equal steps of time, and the list of events | nothing else |
 | `classic.py` | rules of the original | `engine.py` |
 | `handheld.py` | keys, words and sounds of the original | `classic.py`, `shell.py` |
-| `game.py` | rules of the new kinds of game | `engine.py` |
+| `game.py` | rules of the extended games | `engine.py` |
 | `waves.py` | tools for making sounds | nothing else |
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
 | `picture.py` | the fields | `game.py`, `classic.py`, `panel.py` |
+| `gamemenu.py` | the main menu: games and options by type | nothing else |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 
@@ -22,10 +23,11 @@ LED Auto Race, LED Golf, LED Word Arcade, LED Codebreaker, LED Gravity, LED
 Space Defense, LED Ski Slalom, LED Soccer and LED Hockey. Each game has its
 own copy, so each stands alone.
 
-## The original and the new kinds
+## The original and the extended games
 
-Play starts the kind of game chosen in Options, which is the original at
-first. While that is played, `App.original` is a `Handheld`. Methods of `App`
+Play starts the game chosen in the main menu, which is the original at first.
+`gamemenu.py` makes that menu, and it is the same in all games that have it.
+While the original is played, `App.original` is a `Handheld`. Methods of `App`
 marked `or_original` pass their work to it. Menus, settings, speech and sound
 are shared.
 
@@ -33,10 +35,10 @@ The channels in `App.ALWAYS` are the sounds of 1978. They play even when the
 sounds for blind players are off.
 
 In a step of the original's time, the blockers move first, then the
-goalkeeper, the ball and the clocks. The rest of this page is about the new
-kinds.
+goalkeeper, the ball and the clocks. The rest of this page is about the
+extended games.
 
-## The state of the new kinds
+## The state of the extended games
 
     ready -> live <-> meter -> flight -> show -> ready
               ^ |                |

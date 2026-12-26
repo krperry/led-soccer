@@ -166,14 +166,14 @@ def app(tmp_path):
     return app
 
 
-def test_play_starts_the_original_unless_another_kind_is_chosen(tmp_path):
+def test_play_starts_the_original_unless_extended_is_chosen(tmp_path):
     app = make_app(tmp_path)
     app.welcoming = False
     assert app.pages["Main menu"][0] == "Play"
     app.key(pygame.K_RETURN)
     assert app.original and app.game.rules == Rules()
     app.leave_game()
-    app.chosen[main.KIND] = "new, against the computer"
+    app.chosen["Game type"] = main.EXTENDED
     app.actions()["Play"]()
     assert app.original is None and app.HINT == app.NEW_HINT
 

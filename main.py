@@ -8,6 +8,8 @@ import shell
 from game import (AHEAD, ATTACK, BACK, BEST, COLUMNS, DOWN, GOAL, LIVE, LOOSE,
                   METER, MIDDLE, MOVING, OVER, READY, ROWS, SPOTS, TEAMS, UP,
                   Game, Rules, distance)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, GameMenu, choices)
 from handheld import Handheld
 from picture import Pitch
 from shell import LEARN, QUIZ, VOLUMES, Shell, plural
@@ -73,17 +75,6 @@ GUIDE = [
 ]
 
 
-KIND, ORIGINAL = "Kind of game", "the original"
-NEWER = ("Play the computer", "Easy game", "Challenge the computer",
-         "Two players", "Penalty shootout", "Start the custom game")
-KINDS = {ORIGINAL: "", "new, against the computer": NEWER[0],
-         "new, easy": NEWER[1], "new, challenge": NEWER[2],
-         "new, two players": NEWER[3], "new, penalty shootout": NEWER[4],
-         "new, custom": NEWER[5]}
-MORE = "Options of the new kinds of game"
-DRILLS = "Practice for the new kinds of game"
-
-
 def or_original(method):
     """While the original game is played, its Handheld does this instead."""
     @functools.wraps(method)
@@ -94,9 +85,9 @@ def or_original(method):
     return run
 
 
-class App(Shell):
+class App(GameMenu, Shell):
     NAME = "LED Soccer"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "player": "Player volume", "defender 0": "Defender volume",
         "defender 1": "Defender volume", "defender 2": "Defender volume",
@@ -108,8 +99,18 @@ class App(Shell):
     VOLUME_LINES = ("Player volume", "Defender volume", "Goalkeeper volume",
                     "Warning volume", "Ball volume", "Clock volume",
                     "Score volume")
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Play the computer", "Easy game",
+                   "Challenge the computer", "Two players",
+                   "Penalty shootout", "Custom game")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*handheld.OPTIONS],
+        EXTENDED: ["Difficulty", "Players", "Defenders",
+                   "Minutes in a half", "Tied games",
+                   "The computer's attacks", DRILLS]}
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **handheld.OPTIONS,
+        **choices(GAMES), **handheld.OPTIONS,
         "Difficulty": (("easy", "standard", "challenging"), "standard"),
         "Players": ((ONE, TWO), ONE),
         "Defenders": (("1", "2", "3"), "2"),
@@ -125,19 +126,15 @@ class App(Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: ["Difficulty", "Players", "Defenders", "Minutes in a half",
-               "Tied games", "The computer's attacks"],
         DRILLS: ["Penalties", "Empty pitch", "One defender standing still",
                  "Moving defenders", "Keep goal", "Practice guide"],
         "Settings": ["Sound delay"],
-        "Help": [LEARN, QUIZ, "How to play", "How to play the new kinds",
+        "Help": [LEARN, QUIZ, "How to play", HOW_EXTENDED,
                  "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this game again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
                   "Electronics Soccer of 1978, made again from its manual, "
@@ -183,6 +180,7 @@ class App(Shell):
             return lambda: self.start(Rules(level, drill=drill), words)
         return {
             "Play": self.play_chosen,
+            THE_ORIGINAL: self.start_original,
             "Play the computer": lambda: self.start(
                 Rules(solo=True, keep=keep), "You are Home. ", "standard"),
             "Easy game": lambda: self.start(
@@ -195,7 +193,7 @@ class App(Shell):
             "Penalty shootout": lambda: self.start(
                 Rules(half_seconds=0, solo=True, keep=keep),
                 "Penalty shootout, five kicks each. You are Home. "),
-            "Start the custom game": custom,
+            "Custom game": custom,
             "Penalties": practice("penalties", "Penalties. "),
             "Empty pitch": practice("empty", "Empty pitch. "),
             "One defender standing still": practice(
@@ -206,13 +204,6 @@ class App(Shell):
             "Start this game again": lambda: (
                 self.start_original() if self.original
                 else self.start(*self.restart))}
-
-    def play_chosen(self):
-        kind = self.chosen[KIND]
-        if kind == ORIGINAL:
-            self.start_original()
-        else:
-            self.actions()[KINDS[kind]]()
 
     def start_original(self, seed=None):
         self.original = Handheld(self, self.rng.randrange(10 ** 9)
@@ -725,7 +716,7 @@ class App(Shell):
     # ---- the sound lessons -----------------------------------------------
     def learn_items(self):
         """Every sound: its name, channel, maker, details and side."""
-        if self.chosen[KIND] == ORIGINAL:
+        if self.game_type == ORIGINAL:
             return Handheld.learn_items()
         items = [(f"Your step in row {row + 1}" + {
             0: ", at the bottom", MIDDLE: ", in the middle",

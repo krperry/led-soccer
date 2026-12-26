@@ -24,11 +24,12 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-game">The new kinds of game</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Soccer by ear</a></li>
@@ -36,7 +37,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Mattel's little Soccer handheld of 1978, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a field made of lights. Both play the same game by the same rules.</p>
 <p>Five blockers and a goalkeeper guard the goal. Keep moving, wait for an opening, and kick before it closes.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as other speeds and newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-soccer/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -72,21 +73,28 @@ row 1   . . X . .</code></pre>
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Speed:</strong> half speed, 1, 2 or super fast. Speeds 1 and 2 are those of the original.</li>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Speed:</strong> half speed, 1, 2 or super fast. Speeds 1 and 2 are those of the original.</li>
 <li><strong>Blockers:</strong> 5, or fewer</li>
 <li><strong>Goalkeeper:</strong> on or off</li>
 <li><strong>Length of a half:</strong> 2, 4 or 8 real minutes</li></ul>
 <p>Only games with the original's rules at speed 1 or 2 count for its high scores.</p>
 <p>To hear only the sounds of 1978, turn off Sounds for blind players in Settings.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
 <ol><li>Press the Space bar to start your attack. The game says whether you attack to the right or to the left.</li>
 <li>Move with the arrow keys, around the defenders.</li>
 <li>Hold the Space bar to shoot. Choose a part of the goal with Up or Down Arrow, and let go on the note with a bell in it, or on the marked light.</li>
 <li>When the computer attacks, you are the goalkeeper. Move with Up and Down Arrow to where the ball will go.</li></ol>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Move. Hold one to keep moving.</td></tr>
 <tr><th scope="row">Space bar</th><td>Start. Hold it to shoot, and let go to kick. Tap it to push the ball ahead.</td></tr>
 <tr><th scope="row">Up and Down Arrow, while you hold Space</th><td>Aim higher or lower</td></tr>
@@ -102,7 +110,7 @@ row 1   . . X . .</code></pre>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li>The pitch has 11 columns and 7 rows. Row 1 is at the bottom. The goals are past the ends, in rows 3, 4 and 5: the low, middle and high part.</li>
 <li>Two halves of 3 minutes. The clock runs only during attacks. The sides change ends at half time.</li>
 <li>The sides attack in turn, for at most 30 seconds. The last 5 tick. You start in the center circle after a goal and at the start of a half, and else in your own half.</li>
@@ -126,8 +134,8 @@ row 1   . . X . .</code></pre>
 <p>You hear when the computer is about to shoot, but not where. The kick tells the part of the goal. Then you have about half a second. Start in the middle: from there, each part is one step away.</p>
 <h3 id="penalties">Penalties</h3>
 <p>A tied game goes to penalties, unless you choose otherwise. Each side has five kicks from 3 squares away, and then one more each until one side is ahead. In a penalty the arrows only aim.</p>
-<h2 id="the-new-kinds-of-game">The new kinds of game</h2>
-<p>Choose them in Options, under Kind of game.</p>
+<h2 id="the-extended-games">The extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game.</p>
 <ul><li><strong>Play the computer:</strong> you are Home, against two defenders. When the computer attacks, you keep goal. Settings can have its attacks played in a moment instead.</li>
 <li><strong>Easy game:</strong> the same, easy.</li>
 <li><strong>Challenge the computer:</strong> three quick defenders and a quick goalkeeper.</li>
@@ -160,10 +168,10 @@ row 1   . . X . .</code></pre>
 <li>The blockers follow you to one side. Go back to the other side, and listen for two quick bells. Then press Space at once.</li>
 <li>Don't wait beside the double buzz. He takes the ball.</li></ol>
 <p>Press L for your place and whether the way is clear, or D for the defenders.</p>
-<p>The rest of this page is about the new kinds of game.</p>
+<p>The rest of this page is about the extended games.</p>
 <h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play your steps in rows 1 to 7, then the three places of the goalkeeper.</li>
-<li>In Options, open Practice for the new kinds of game, then Penalties. Press Space. Listen to the wobble: that is the goalkeeper. Hold Space, press Up or Down Arrow to aim at another part, and let go on the bell.</li>
+<ol><li>In the main menu, set Game type to extended. In Help, open Learn the sounds. Play your steps in rows 1 to 7, then the three places of the goalkeeper.</li>
+<li>In Options, open Practice, then Penalties. Press Space. Listen to the wobble: that is the goalkeeper. Hold Space, press Up or Down Arrow to aim at another part, and let go on the bell.</li>
 <li>Open Empty pitch. Run to the goal and shoot from 3 squares away. G tells how far it is.</li>
 <li>Open Moving defenders. When you hear three quick chirps, step away.</li>
 <li>Open Keep goal. Wait in the middle, and move when you hear the note after the kick.</li></ol>

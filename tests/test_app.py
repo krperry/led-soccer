@@ -457,12 +457,9 @@ def test_a_kick_in_is_told(app):
 
 
 def test_every_kind_of_game_starts_and_draws(app):
-    lines = [*main.KINDS, *main.App.PAGES[main.DRILLS]]
-    for line in lines:
+    for line in [main.THE_ORIGINAL, *main.App.GAMES[main.EXTENDED],
+                 *main.App.PAGES[main.DRILLS]]:
         app.leave_game()
-        if line in main.KINDS:
-            app.chosen[main.KIND] = line
-            line = "Play"
         if line not in app.actions():
             continue
         app.actions()[line]()

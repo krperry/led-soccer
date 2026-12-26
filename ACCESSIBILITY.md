@@ -18,15 +18,16 @@ other, and playing by ear is not an easier game.
 
 Press L for your place and whether the way is clear, or D for the defenders.
 
-The rest of this page is about the new kinds of game.
+The rest of this page is about the extended games.
 
 ## The first ten minutes
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   your steps in rows 1 to 7, then the three places of the goalkeeper.
-2. In Options, open Practice for the new kinds of game, then Penalties. Press
-   Space. Listen to the wobble: that is the goalkeeper. Hold Space, press Up
-   or Down Arrow to aim at another part, and let go on the bell.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play your steps in rows 1 to 7, then the three places of the
+   goalkeeper.
+2. In Options, open Practice, then Penalties. Press Space. Listen to the
+   wobble: that is the goalkeeper. Hold Space, press Up or Down Arrow to aim
+   at another part, and let go on the bell.
 3. Open Empty pitch. Run to the goal and shoot from 3 squares away. G tells
    how far it is.
 4. Open Moving defenders. When you hear three quick chirps, step away.

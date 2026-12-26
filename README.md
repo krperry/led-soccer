@@ -7,8 +7,8 @@ lights. Both play the same game by the same rules.
 Five blockers and a goalkeeper guard the goal. Keep moving, wait for an
 opening, and kick before it closes.
 
-Play starts the original. Everything that is different from it is a choice in
-Options, such as other speeds and newer kinds of game.
+Play starts the original. To play the newer games, set Game type in the main
+menu to extended.
 
 ## Start
 
@@ -75,9 +75,22 @@ there.
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
-## Options
+## Choose a game
 
-- **Kind of game:** the original, or one of the newer kinds below
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## Options of the original
+
 - **Speed:** half speed, 1, 2 or super fast. Speeds 1 and 2 are those of the
   original.
 - **Blockers:** 5, or fewer
@@ -93,7 +106,7 @@ Settings.
 [RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
 known.
 
-## How to play the new kinds
+## How to play the extended games
 
 1. Press the Space bar to start your attack. The game says whether you attack
    to the right or to the left.
@@ -103,7 +116,7 @@ known.
 4. When the computer attacks, you are the goalkeeper. Move with Up and Down
    Arrow to where the ball will go.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -124,7 +137,7 @@ known.
 
 The question keys never change the game.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - The pitch has 11 columns and 7 rows. Row 1 is at the bottom. The goals are
   past the ends, in rows 3, 4 and 5: the low, middle and high part.
@@ -182,9 +195,9 @@ A tied game goes to penalties, unless you choose otherwise. Each side has five
 kicks from 3 squares away, and then one more each until one side is ahead. In
 a penalty the arrows only aim.
 
-## The new kinds of game
+## The extended games
 
-Choose them in Options, under Kind of game.
+Set Game type to extended, and choose one under Extended game.
 
 - **Play the computer:** you are Home, against two defenders. When the
   computer attacks, you keep goal. Settings can have its attacks played in a
@@ -272,9 +285,10 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the original, with no sound, picture or keys
 - `handheld.py`: the keys, words and sounds of the original
-- `game.py`: the rules of the new kinds of game
+- `game.py`: the rules of the extended games
 
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

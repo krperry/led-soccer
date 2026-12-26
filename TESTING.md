@@ -5,7 +5,7 @@
     uv run pytest
 
 - `tests/test_classic.py`: the original game, its rules and its keys
-- `tests/test_game.py`: the rules of the new kinds of game
+- `tests/test_game.py`: the rules of the extended games
 - `tests/test_app.py`: this game's keys, sounds and words, and a player who
   uses only the sounds
 - `tests/test_shell.py`: menus, settings, speech, stopping, high scores and
