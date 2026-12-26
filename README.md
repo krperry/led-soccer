@@ -212,7 +212,22 @@ Set Game type to extended, and choose one under Extended game.
   happens in a tie.
 - **Practice:** penalties, an empty pitch, one defender standing still, moving
   defenders, and keeping goal. There are no clocks. Moving defenders use the
-  difficulty of the custom game.
+  difficulty in Options.
+
+## Options of the extended games
+
+The Custom game uses these. Moving defenders, in Practice, uses the Difficulty
+too. The other games have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first standard.
+- **Players:** you and the computer; two players. At first you and the
+  computer.
+- **Defenders:** 1, 2 or 3. At first 2.
+- **Minutes in a half:** 1; 2; 3; 5; penalties only. At first 3.
+- **Tied games:** penalties; end in a tie. At first penalties.
+- **The computer's attacks:** you keep goal; quick. At first you keep goal.
+- **Practice:** Penalties; Empty pitch; One defender standing still; Moving
+  defenders; Keep goal; Practice guide.
 
 ## Settings
 
