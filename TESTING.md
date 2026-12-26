@@ -4,7 +4,8 @@
 
     uv run pytest
 
-- `tests/test_game.py`: the rules, with no clock or device
+- `tests/test_classic.py`: the original game, its rules and its keys
+- `tests/test_game.py`: the rules of the new kinds of game
 - `tests/test_app.py`: this game's keys, sounds and words, and a player who
   uses only the sounds
 - `tests/test_shell.py`: menus, settings, speech, stopping, high scores and
@@ -32,7 +33,7 @@ files, its sound device and its speech libraries.
 
 ## Tests that need a person
 
-None of these had been done when version 1.0.0 was released.
+None of these had been done when version 1.1.0 was made.
 
 - [ ] JAWS: every menu, a whole game, every question key
 - [ ] NVDA: the same

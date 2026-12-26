@@ -457,17 +457,20 @@ def test_a_kick_in_is_told(app):
 
 
 def test_every_kind_of_game_starts_and_draws(app):
-    for page in ("Main menu", "Custom game", "Practice"):
-        for line in main.App.PAGES[page]:
-            if line in app.actions():
-                app.leave_game()
-                app.page, app.choice = page, main.App.PAGES[page].index(line)
-                app.key(pygame.K_RETURN)
-                assert app.page == "game", line
-                press(app, pygame.K_SPACE)
-                for _ in range(8):
-                    run_for(app, 0.4)
-                    app.draw()
+    lines = [*main.KINDS, *main.App.PAGES[main.DRILLS]]
+    for line in lines:
+        app.leave_game()
+        if line in main.KINDS:
+            app.chosen[main.KIND] = line
+            line = "Play"
+        if line not in app.actions():
+            continue
+        app.actions()[line]()
+        assert app.page == "game", line
+        press(app, pygame.K_SPACE)
+        for _ in range(8):
+            run_for(app, 0.4)
+            app.draw()
 
 
 def test_higher_notes_are_higher_in_the_picture():

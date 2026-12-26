@@ -1,38 +1,64 @@
 # Research
 
-LED Soccer is a new design. This says what was read about the handhelds that
-inspired it, and what is different on purpose.
+The game that Play starts is Mattel Electronics Soccer of 1978. This says what
+is known about it, how it was found, and what is a guess.
 
 ## Sources
 
-Read on 24 December 2026:
+Read on 24 and 25 December 2026:
 
+- **Manual:** [Internet
+  Archive](https://archive.org/details/manuals-handheld-games-Mattel-Soccer)
+- **Video A:** [Z4RT4N](https://www.youtube.com/watch?v=k_i1Y3wNbiM), used for
+  the line-up and how often a player scores
+- **Video B:** [RetroMaquinitas](https://www.youtube.com/watch?v=_t8_TdSMjBo),
+  used for the whistle and the victory tune
+- **MAME:** the light layout of its driver for this game. The game's program
+  was not read or run.
 - [Retro Tech Wiki on Mattel Soccer](https://retrotechwiki.com/Mattel_Soccer)
-- [Toy Tales on the Mattel Electronics catalogue of
-  1979](https://toytales.ca/mattel-electronics-catalogue-1979/)
-- [Handheld Empire's list of Mattel
-  games](https://handheldempire.com/manufacturer.jsp?manufacturer=40)
-- [Retro Handheld Games on Mattel](https://www.retrohandheldgames.com/mattel)
 
-The MobyGames page on Soccer refused our program and was not read.
+## How it plays
 
-## What the sources say
+| Fact | Finding | Source |
+|---|---|---|
+| Lights | 5 columns by 4 rows, one in the goal, 2 digits | MAME, videos |
+| Start of the defense | four blockers across row 3, one in row 2 on the side away from the ball, the goalkeeper in row 4 | video A |
+| Start of the player | right rear corner for Visitor, left for Home | manual, videos |
+| Places to kick from | 12, in a picture | manual |
+| Blockers A and B | move at random, each in a zone at one side | manual |
+| Blockers C, D and E | move to a point midway between the ball and the goal, each in a zone | manual |
+| Goalkeeper | twice as fast; attacks a man or a ball within his reach | manual |
+| Speed 2 | everyone twice as fast | manual |
+| A half | 45 minutes on the clock, 4 real ones | manual |
+| An attack | 10 minutes, or 54 seconds; new after the ball is won back | manual |
 
-- Mattel Electronics released Soccer in 1978. It had an LED display and used
-  one 9-volt battery.
-- Retro Tech Wiki says that one or two players took turns to run an attacker
-  through five defenders and a goalkeeper. It describes two halves of 45
-  minutes on a fast clock, about 8 minutes in real time, and a switch with two
-  speeds.
-- Toy Tales says that the catalogue of 1979 added electronic versions of
-  Hockey, Soccer and Football II.
-- The sources disagree about the model number: Retro Tech Wiki gives 2678, and
-  Handheld Empire gives 1052.
-- None of them names a designer.
+The sounds:
 
-## Different on purpose
+| Sound | Measured |
+|---|---|
+| Whistle | about 2993 and 4005 Hz in quick turns, for about 0.87 s |
+| Goal | about 2648 and 1990 Hz in turns, for about 1.7 s |
 
-Everything about play is an original choice for this game:
+## Guesses
+
+- The exact edges of the zones. The picture in the manual is small.
+- How often each one moves, and how quickly the goalkeeper attacks. Ours was
+  set so that goals come about as often as in video A.
+- The zone of the goalkeeper. Here it is the six lights before the goal.
+- The way of a blocked ball. The manual says that the blockers pass it on.
+  Here it falls back a row at a time, as in Mattel's Basketball.
+- The ball takes 0.33 seconds for each light, also as in Basketball.
+- The notes of the short beep and of the ticking
+
+## Not in the original
+
+- Half speed, super fast, fewer blockers, no goalkeeper and other lengths
+- The sounds of steps, defenders and the loose ball, the bells when the way is
+  clear, and all speech. One setting turns them off.
+
+## The new kinds of game
+
+The new kinds of game are not from any handheld. These are their own ideas:
 
 - A pitch of 11 by 7, with two defenders, or up to three
 - A goal with three parts, an aim, a power meter and a ball that flies square
@@ -53,5 +79,5 @@ Everything about play is an original choice for this game:
   Football, by the same author, under the MIT License.
 - **Icon:** drawn by `picture.py`.
 
-No program, manual, picture or sound of an old handheld was copied or run for
-this game.
+No program, picture or recording of the handheld is in this game. Its sounds
+are made again from measured notes. The videos were only used to measure.

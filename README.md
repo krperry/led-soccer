@@ -1,10 +1,14 @@
 # LED Soccer
 
-A soccer game on a small field of lights, in the style of the LED handhelds of
-the late 1970s. Take the ball past the defenders, send the goalkeeper the
-wrong way, and shoot. Then keep your own goal. You can play it entirely by
-ear. Sighted players get a pitch made of lights. Both play the same game by
-the same rules.
+Mattel's little Soccer handheld of 1978, made again for blind and sighted
+players. You can play it entirely by ear. Sighted players get a field made of
+lights. Both play the same game by the same rules.
+
+Five blockers and a goalkeeper guard the goal. Keep moving, wait for an
+opening, and kick before it closes.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as other speeds and newer kinds of game.
 
 ## Start
 
@@ -21,10 +25,75 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+1. Choose Play. Visitor starts in the right corner of row 1, and Home in the
+   left one. One person can play for both teams, or two people take turns.
+2. Press an arrow to start. Each press is one step.
+3. When you hear two quick bells, nobody is in the way. Press the Space bar to
+   kick.
+4. After a short beep the ball comes back to you, a row at a time. Get in its
+   way to win it back.
+
+The rules:
+
+- The field has 5 columns and 4 rows. The goal is behind the middle of row 4.
+- A kick flies straight or diagonally. It goes in from the 12 places below, if
+  nobody is in its way. From another place it goes wide.
+- The blockers never take the ball. Two of them wander at the sides. The other
+  three try to stand midway between you and the goal.
+- The goalkeeper moves twice as fast. If he touches you or the ball, the other
+  team gets it.
+- An attack may last 10 minutes of the clock, which is about 53 seconds. After
+  a goal the same team goes on from its corner.
+- There are two halves. The clock counts 45 minutes in 4 real ones. Visitor
+  opens the first half, and Home the second.
+
+The places to kick from are marked X. Your step has a second, higher note
+there.
+
+    row 4   . X X X .
+    row 3   X X X X X
+    row 2   X . X . X
+    row 1   . . X . .
+
+| Key | What it does |
+|---|---|
+| Arrows | One step for each press |
+| Space bar | Kick |
+| S | Score. Down Arrow also tells it before you start, as on the original. |
+| T | Minutes left for this attack |
+| C | Half and game clock |
+| D | Where the goalkeeper and the blockers are |
+| L | Where you are, and whether the way is clear |
+| B | Where the loose ball or the goal is |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** half speed, 1, 2 or super fast. Speeds 1 and 2 are those of the
+  original.
+- **Blockers:** 5, or fewer
+- **Goalkeeper:** on or off
+- **Length of a half:** 2, 4 or 8 real minutes
+
+Only games with the original's rules at speed 1 or 2 count for its high
+scores.
+
+To hear only the sounds of 1978, turn off Sounds for blind players in
+Settings.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
 
 1. Press the Space bar to start your attack. The game says whether you attack
    to the right or to the left.
@@ -34,7 +103,7 @@ New to the game? Open Practice, then Learn the sounds.
 4. When the computer attacks, you are the goalkeeper. Move with Up and Down
    Arrow to where the ball will go.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -55,7 +124,7 @@ New to the game? Open Practice, then Learn the sounds.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new kinds
 
 - The pitch has 11 columns and 7 rows. Row 1 is at the bottom. The goals are
   past the ends, in rows 3, 4 and 5: the low, middle and high part.
@@ -113,7 +182,9 @@ A tied game goes to penalties, unless you choose otherwise. Each side has five
 kicks from 3 squares away, and then one more each until one side is ahead. In
 a penalty the arrows only aim.
 
-## Kinds of games
+## The new kinds of game
+
+Choose them in Options, under Kind of game.
 
 - **Play the computer:** you are Home, against two defenders. When the
   computer attacks, you keep goal. Settings can have its attacks played in a
@@ -199,7 +270,9 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `game.py`: the rules of the new kinds of game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -224,6 +297,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

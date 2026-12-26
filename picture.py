@@ -1,6 +1,7 @@
 """Draws the pitch, its lights and its numbers."""
 import pygame
 
+import classic
 from game import (BEST, COLUMNS, FLIGHT, GOAL, LEVELS, LOOSE, METER, MIDDLE,
                   ROWS, SPOTS, Game)
 from panel import BLACK, BOARD, RED, WHITE, YELLOW, Panel
@@ -116,6 +117,46 @@ class Pitch(Panel):
             pygame.draw.rect(surface, color, cell)
             if n == BEST - 1:
                 pygame.draw.rect(surface, WHITE, cell.inflate(6, 8), 3)
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Twenty lights, the goal and the digits."""
+        def place(where):
+            return 600 + (where[0] - 2) * 150, 600 - where[1] * 110
+
+        color = WHITE if self.contrast else LINE
+        pygame.draw.rect(surface, color, (215, 212, 770, 452), 3)
+        pygame.draw.rect(surface, color, (375, 212, 450, 165), 2)
+        pygame.draw.arc(surface, color, (510, 590, 180, 150), 0, 3.15, 2)
+        scored = game.state == classic.PAUSE and game.ball == classic.GOAL
+        net = pygame.Rect(520, 160, 160, 52)
+        pygame.draw.rect(surface, YELLOW if scored else color, net,
+                         0 if scored else 3)
+        for x in range(545, 680, 25):
+            pygame.draw.line(surface, color, (x, 160), (x, 211), 1)
+        for column in range(classic.COLUMNS):
+            for row in range(classic.ROWS):
+                x, y = place((column, row))
+                self.light(surface, (x, y), "off")
+                if (column, row) in classic.SPOTS:   # a kick can go in
+                    pygame.draw.line(surface, color, (x - 20, y + 34),
+                                     (x + 20, y + 34), 3)
+        for man in game.men.values():
+            self.light(surface, place(man), "frame", BLUE, 20)
+        if game.keeper:
+            self.light(surface, place(game.keeper), "ring", ORANGE, 20)
+        self.light(surface, place(game.place),
+                   "dot" if game.ball is None else "open diamond", RED, 22)
+        if game.ball and not scored:
+            self.light(surface, place(game.ball), "dot", YELLOW, 12)
+        for x, words, number in ((300, "VISITOR", game.scores[0]),
+                                 (480, "HALF", game.half),
+                                 (690, "MINUTES", game.minutes),
+                                 (900, "HOME", game.scores[1])):
+            self.window(surface, (x, 24), words, f"{number:2d}", 28)
+        x = 180 if game.team == classic.VISITOR else 1020
+        self.light(surface, (x, 72), "right" if x < 600 else "left", YELLOW,
+                   16)
 
 
 def draw_icon(big: pygame.Surface) -> None:

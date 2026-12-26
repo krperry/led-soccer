@@ -4,13 +4,29 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
+## The original game by ear
+
+1. In Help, open Learn the sounds.
+2. In Options, set Speed to half speed. Choose Play, and press Up Arrow.
+3. Step about, one press for each step. A step with a second, higher note is a
+   place to kick from.
+4. The blockers growl one after the other, from left to right. The goalkeeper
+   is a double buzz. A higher buzz is farther up than you.
+5. The blockers follow you to one side. Go back to the other side, and listen
+   for two quick bells. Then press Space at once.
+6. Don't wait beside the double buzz. He takes the ball.
+
+Press L for your place and whether the way is clear, or D for the defenders.
+
+The rest of this page is about the new kinds of game.
+
 ## The first ten minutes
 
-1. In the main menu, open Practice, then Learn the sounds. Play your steps in
-   rows 1 to 7, then the three places of the goalkeeper.
-2. Open Penalties. Press Space. Listen to the wobble: that is the goalkeeper.
-   Hold Space, press Up or Down Arrow to aim at another part, and let go on
-   the bell.
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   your steps in rows 1 to 7, then the three places of the goalkeeper.
+2. In Options, open Practice for the new kinds of game, then Penalties. Press
+   Space. Listen to the wobble: that is the goalkeeper. Hold Space, press Up
+   or Down Arrow to aim at another part, and let go on the bell.
 3. Open Empty pitch. Run to the goal and shoot from 3 squares away. G tells
    how far it is.
 4. Open Moving defenders. When you hear three quick chirps, step away.
