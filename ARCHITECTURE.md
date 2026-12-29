@@ -31,8 +31,9 @@ While the original is played, `App.original` is a `Handheld`. Methods of `App`
 marked `or_original` pass their work to it. Menus, settings, speech and sound
 are shared.
 
-The channels in `App.ALWAYS` are the sounds of 1978. They play even when the
-sounds for blind players are off.
+The channels in `App.ALWAYS` are the sounds of 1978. The
+option Game sounds turns them off. All other channels are for blind players
+and have their own option.
 
 In a step of the original's time, the blockers move first, then the
 goalkeeper, the ball and the clocks. The rest of this page is about the
