@@ -68,10 +68,10 @@ there.
 | T | Minutes left for this attack |
 | C | Half and game clock |
 | D | Where the goalkeeper and the blockers are |
-| L | Where you are, and whether the way is clear |
+| W | Where you are, and whether the way is clear |
 | B | Where the loose ball or the goal is |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -124,14 +124,14 @@ known.
 | Space bar | Start. Hold it to shoot, and let go to kick. Tap it to push the ball ahead. |
 | Up and Down Arrow, while you hold Space | Aim higher or lower |
 | X | Aim at the next part of the goal |
-| P | Take a loose ball beside you |
+| F | Take a loose ball beside you |
 | S | Score |
 | T | Half, time left, and seconds left for this attack |
 | G | The goal, the goalkeeper and your aim, with the sound of the goal |
 | D | Where the defenders are |
-| L | Where you and the ball are |
+| W | Where you and the ball are |
 | K | Numbers of this game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -169,7 +169,7 @@ The question keys never change the game.
   stumbles for a moment.
 - Tap the Space bar to push the ball 3 squares, the way you last moved.
   Without the ball you run faster. Run onto the ball to have it again, or
-  press P beside it.
+  press F beside it.
 - A defender who gets to a loose ball takes it.
 - A ball that you push over a line is lost. A blocked shot that goes over a
   line is your kick-in from there.

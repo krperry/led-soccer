@@ -71,7 +71,7 @@ def test_a_tap_pushes_and_p_takes(app):
     app.key_up(pygame.K_RIGHT)
     assert app.game.place == (7, 3) and heard(app, "run")
     run_for(app, 0.1)
-    press(app, pygame.K_p)
+    press(app, pygame.K_f)
     assert app.game.state == LIVE and heard(app, "recover")
 
 
@@ -114,6 +114,7 @@ def test_asking_never_changes_the_game(app):
                          "1 down."),
             (pygame.K_g, "The goal is to the right, 7 away. The goalkeeper "
                          "is in the high part. You aim at the middle part."),
+            (pygame.K_w, "Column 5 of 11, row 3 of 7."),
             (pygame.K_l, "Column 5 of 11, row 3 of 7."),
             (pygame.K_k, "Home: 0 goals from 0 shots")):
         before = app.board_view(), g.ticks
@@ -280,7 +281,7 @@ def attack_by_ear(app, near):
                     app.key_up(pygame.K_SPACE)
                     kick = None
             elif loose:
-                press(app, pygame.K_p)
+                press(app, pygame.K_f)
             elif alarm or 0 in shut:         # around it, where there is room
                 up = (1 not in shut, row < 3)
                 down = (-1 not in shut, row > 3)

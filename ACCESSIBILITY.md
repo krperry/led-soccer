@@ -16,7 +16,7 @@ other, and playing by ear is not an easier game.
    for two quick bells. Then press Space at once.
 6. Don't wait beside the double buzz. He takes the ball.
 
-Press L for your place and whether the way is clear, or D for the defenders.
+Press W for your place and whether the way is clear, or D for the defenders.
 
 The rest of this page is about the extended games.
 
@@ -122,7 +122,7 @@ what you heard.
 
 ## Exercises
 
-1. **Name the row.** In Empty pitch, run about, say your row, then press L.
+1. **Name the row.** In Empty pitch, run about, say your row, then press W.
 2. **Two apart.** In Penalties, shoot only when the goalkeeper is low or high,
    at the other end.
 3. **Through.** With one defender standing still, push the ball past it and
@@ -154,7 +154,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 
